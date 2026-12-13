@@ -70,6 +70,7 @@ def run_job(job_id, tier, country, device, click_target, task_index=0, brand=Non
 
     link = pick_link(SOURCE_MIX)
     profile = build_profile(device, country, tier, brand=brand)
+    profile["link"] = link  # env.txt me link save karne ke liye
 
     # Port selection - random port per job (IP har baar naya milega)
     port = random_port()
@@ -145,6 +146,14 @@ def run_job(job_id, tier, country, device, click_target, task_index=0, brand=Non
             log(tier, "page loaded")
         except Exception as e:
             log(tier, f"open failed: {str(e)[:120]}")
+            # Retry once on failure
+            try:
+                log(tier, "retrying link load...")
+                page.goto(link, timeout=30000, wait_until="domcontentloaded")
+                loaded = True
+                log(tier, "page loaded on retry")
+            except Exception as e2:
+                log(tier, f"retry failed: {str(e2)[:120]}")
 
         if loaded:
             # Captcha check before automation starts (ads may require captcha on open)
