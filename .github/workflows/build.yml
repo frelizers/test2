@@ -5,13 +5,13 @@ on:
     inputs:
       jobs:
         description: "Task count"
-        default: "3"
+        default: "120"
       countries:
         description: "Region mode (fixed | list | random)"
         default: "list"
       countries_list:
         description: "Comma separated (list mode)"
-        default: "us,gb,fr"
+        default: "ad,ae,af,ag,ai,al,am,ao,ar,at,au,aw,az,ba,bb,bd,be,bf,bg,bh,bi,bj,bn,bo,br,bt,bw,by,bz,ca,cd,cg,ch,ci,ck,cl,cm,cn,co,cr,cu,cv,cw,cy,cz,de,dj,dk,do,dz,ec,ee,eg,es,et,fi,fj,fr,ga,gd,ge,gh,gi,gl,gm,gn,gp,gq,gr,gt,gu,gy,hk,hn,hr,ht,hu,id,ie,im,in,iq,ir,is,it,je,jm,jo,ke,kg,kh,ki,kn,kr,kw,ky,kz,la,lb,lc,lk,lr,ls,lt,lu,lv,ly,ma,mc,md,me,mg,mk,ml,mm,mn,mo,mq,mr,ms,mt,mu,mv,mx,my,mz,na,nc,ne,ng,ni,nl,no,np,nr,nz,om,pa,pe,ph,pk,pl,pm,pr,ps,pt,pw,py,qa,re,ro,rs,ru,rw,sa,sc,se,sg,si,sk,sl,sm,sn,so,sr,ss,st,sv,sy,sz,tc,tg,th,tj,tn,to,tr,tt,tw,tz,ua,us,uy,uz,vc,ve,vg,vi,vn,xk,ye,za,zm,zw"
       ad_click:
         description: "Click ad and open new page with scrolling (yes/off)"
         default: "off"
@@ -21,13 +21,13 @@ on:
           - "yes"
       android:
         description: "Android jobs count (empty = auto mix)"
-        default: "1"
+        default: ""
       iphone:
         description: "iPhone jobs count (empty = auto mix)"
-        default: "1"
+        default: ""
       desktop:
         description: "Desktop jobs count (empty = auto mix)"
-        default: "1"
+        default: "60"
       clicks:
         description: "Clicker jobs count (jobs me random click hoga)"
         default: "0"
@@ -42,17 +42,17 @@ on:
         default: ""
       wait_minutes:
         description: "Session duration minutes (0 = skip)"
-        default: "30"
+        default: "0"
       runner:
         description: "Compute tier"
-        default: "2"
+        default: "latest"
         type: choice
         options:
-          - "2"
-          - "4"
-          - "8"
-          - "16"
-          - "32"
+          - "latest"
+          - "latest"
+          - "latest"
+          - "latest"
+          - "latest"
       target_url1:
         description: "Target link 1"
         default: "https://asiafilm.org/4/2a808816cbc4bee6e07d8ed2531a6530?utm_source=youtube&utm_medium=video_description"
@@ -138,7 +138,7 @@ jobs:
 
   build:
     needs: setup
-    runs-on: windows-latest-${{ github.event.inputs.runner || '2' }}
+    runs-on: windows-${{ github.event.inputs.runner || 'latest' }}
     timeout-minutes: ${{ fromJson(needs.setup.outputs.timeout) }}
     strategy:
       fail-fast: false
@@ -247,10 +247,10 @@ jobs:
       - name: Runner alive timer
         if: always()
         env:
-          WAIT_MINUTES: ${{ github.event.inputs.wait_minutes || '30' }}
+          WAIT_MINUTES: ${{ github.event.inputs.wait_minutes || '0' }}
         shell: pwsh
         run: |
-          $mins = 30
+          $mins = 0
           try { $mins = [int]($env:WAIT_MINUTES) } catch { }
           if ($mins -gt 0) {
             Write-Host "Runner alive for $mins minutes (IP released, keeping runner warm)..."
