@@ -81,7 +81,7 @@ def run_job(job_id, tier, country, device, click_target, task_index=0, brand=Non
     with sync_playwright() as p:
         proxy_cfg = {
             "server": f"http://{STICKY_HOST}:{port}",
-            "username": f"{PROXY_USER};country={country.upper()};refreshMinutes=9",  # IP + country match + rotation
+            "username": f"{PROXY_USER};country={country.upper()}",  # IP + country match
             "password": PROXY_KEY,
         }
         # Browser engine select karo (UA ke hisaab se)
