@@ -89,27 +89,26 @@ def run_job(job_id, tier, country, device, click_target, task_index=0, brand=Non
         try:
             if chosen == "firefox":
                 browser = p.firefox.launch(
-                    headless=False,
+                    headless=True,
                     proxy=proxy_cfg,
-                    args=["--disable-blink-features=AutomationControlled", "--no-first-run", "--no-default-browser-check"],
                 )
             elif chosen == "safari":
                 browser = p.webkit.launch(
-                    headless=False,
+                    headless=True,
                     proxy=proxy_cfg,
                 )
             else:  # chrome / edge / opera -> chromium
                 channel = "chrome" if chosen == "chrome" else "msedge"
                 browser = p.chromium.launch(
                     channel=channel,
-                    headless=False,
+                    headless=True,
                     proxy=proxy_cfg,
                     args=["--disable-blink-features=AutomationControlled", "--no-first-run", "--no-default-browser-check"],
                 )
         except Exception:
             # Fallback: bundled chromium (hamesha available)
             browser = p.chromium.launch(
-                headless=False,
+                headless=True,
                 proxy=proxy_cfg,
                 args=["--disable-blink-features=AutomationControlled", "--no-first-run", "--no-default-browser-check"],
             )
