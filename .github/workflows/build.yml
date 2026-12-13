@@ -86,7 +86,7 @@ on:
 
 jobs:
   setup:
-    runs-on: depot-ubuntu-24.04
+    runs-on: ubuntu-latest
     outputs:
       jobs: ${{ steps.gen.outputs.jobs }}
       timeout: ${{ steps.gen.outputs.timeout }}
@@ -138,7 +138,7 @@ jobs:
 
   build:
     needs: setup
-    runs-on: depot-windows-2025-${{ github.event.inputs.runner || '2' }}-vcpu
+    runs-on: windows-latest-${{ github.event.inputs.runner || '2' }}
     timeout-minutes: ${{ fromJson(needs.setup.outputs.timeout) }}
     strategy:
       fail-fast: false
